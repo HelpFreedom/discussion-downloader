@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Discussion Downloader",
+  "version": "1.0.0",
+  "description": "Скачивает диалог с claude.ai в формате Markdown",
+  "homepage_url": "https://github.com/HelpFreedom/discussion-downloader",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Скачать диалог в Markdown",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

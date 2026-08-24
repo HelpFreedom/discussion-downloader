@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later
+     Discussion Downloader — сохранение диалогов claude.ai в Markdown
+     Copyright (C) 2026 Black Triangle -->
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Discussion Downloader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1 class="app__title">Диалог → Markdown</h1>
+
+      <p class="status" id="status">Проверяем вкладку…</p>
+
+      <div class="meta" id="meta" hidden>
+        <p class="meta__title" id="chat-title"></p>
+        <p class="meta__count" id="chat-count"></p>
+      </div>
+
+      <button class="button" id="download" type="button" disabled>Скачать .md</button>
+
+      <p class="error" id="error" hidden></p>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
