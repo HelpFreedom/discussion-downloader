@@ -3,7 +3,7 @@
 ## Русский
 
 - **Black Triangle** — владелец репозитория, постановка задачи, решения по проекту.
-- **Claude** (Anthropic) — реализация, тесты, документация.
+- **Codex** (OpenAI) — поддержка ChatGPT и документация.
 
 Проект написан в паре: человек ставил задачи и принимал решения, модель писала и проверяла код.
 
@@ -13,7 +13,7 @@
 ## English
 
 - **Black Triangle** — repository owner, requirements, project decisions.
-- **Claude** (Anthropic) — implementation, tests, documentation.
+- **Codex** (OpenAI) — ChatGPT export and documentation.
 
 The project was written as a pair: the human set the tasks and made the calls, the model wrote
 and verified the code.

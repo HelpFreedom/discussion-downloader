@@ -3,6 +3,11 @@
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
 проект придерживается [семантического версионирования](https://semver.org/lang/ru/).
 
+## 1.1.0 — 2026-11-26
+
+- Добавлен экспорт текста активной ветки ChatGPT в Markdown.
+  · Added Markdown export of the active ChatGPT conversation branch.
+
 ## [1.0.0] — 2026-08-24
 
 Первый выпуск. · First release.

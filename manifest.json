@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Discussion Downloader",
-  "version": "1.0.0",
-  "description": "Скачивает диалог с claude.ai в формате Markdown",
+  "version": "1.1.0",
+  "description": "Скачивает диалог с claude.ai или chatgpt.com в формате Markdown",
   "homepage_url": "https://github.com/HelpFreedom/discussion-downloader",
   "permissions": [
     "activeTab",

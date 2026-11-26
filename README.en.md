@@ -1,6 +1,6 @@
 # Discussion Downloader
 
-A Chrome extension that saves your **claude.ai** conversations as Markdown — one click, the whole thread, formatting intact.
+A Chrome extension that saves your **Claude** and **ChatGPT** conversations as Markdown — one click, the whole thread, formatting intact.
 
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 [![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-brightgreen.svg)](manifest.json)
@@ -16,7 +16,7 @@ A Chrome extension that saves your **claude.ai** conversations as Markdown — o
 
 ## What it is
 
-Open a conversation on claude.ai, click the extension icon, and get a `.md` file containing
+Open a conversation on claude.ai or chatgpt.com, click the extension icon, and get a `.md` file containing
 the whole thread: a metadata header, every turn labelled by speaker, and code blocks, lists
 and tables preserved exactly.
 
@@ -25,7 +25,7 @@ the formatting and the order of messages.
 
 ### Features
 
-- **The entire conversation.** Data comes from claude.ai's internal API rather than the page,
+- **The entire conversation.** Data comes from the current site's internal API rather than the page,
   so thread length does not matter — see [How it works](#how-it-works).
 - **Lossless Markdown.** Message text is written verbatim; code blocks, lists and tables
   survive untouched.
@@ -48,7 +48,7 @@ Full step-by-step instructions, including troubleshooting, are in **[INSTALL.en.
 
 ## Usage
 
-1. Open a conversation on claude.ai — a URL of the form `https://claude.ai/chat/…`.
+1. Open your conversation at `https://chatgpt.com/c/…` or `https://claude.ai/chat/…`.
 2. Click the extension icon. The popup shows the conversation title and message count.
 3. Click **Скачать .md** ("Download .md").
 
@@ -90,7 +90,9 @@ separated by `---`.
 
 ## How it works
 
-The key decision: **data comes from claude.ai's internal API, not from the DOM.**
+For ChatGPT, the extension uses the current chatgpt.com session and follows parent links from `current_node` to collect text turns. Assistant replies are labelled “🤖 ChatGPT”.
+
+For Claude, **data comes from claude.ai's internal API, not from the DOM.**
 The message list on the page is virtualised — in a long conversation the older turns are
 simply not present in the DOM, so any page scraper would return a truncated result.
 
@@ -120,6 +122,7 @@ than by guesswork.
 | `manifest.json` | Chrome manifest, Manifest V3 |
 | `popup.html` · `popup.css` · `popup.js` | interface, orchestration, saving the file |
 | `src/fetch-conversation.js` | code injected into the page: the API requests |
+| `src/fetch-chatgpt.js` | fetch the active ChatGPT branch |
 | `src/to-markdown.js` | JSON → Markdown, a pure function |
 | `src/filename.js` | filename from the conversation title |
 | `test/` | converter tests and fixture |
@@ -131,8 +134,7 @@ than by guesswork.
   tab and only after you click the icon yourself; the extension has no standing access to
   claude.ai or any other site.
 - The `downloads` permission is not requested — the file is saved through an ordinary link.
-- No analytics, no telemetry, no external calls. The only network requests go to claude.ai
-  itself, where your conversation lives. Nothing leaves the browser.
+- No analytics, no telemetry, no external calls. The only network requests go to the active site (claude.ai or chatgpt.com), where your conversation lives. Nothing leaves the browser.
 - The fixture in `test/` is synthetic: no real conversations are stored in this repository.
 
 ## Development
@@ -161,7 +163,7 @@ python3 tools/make-icons.py      # requires Pillow
   entirely of an artifact is marked with `> _[артефакт: title]_` so the turn does not vanish
   from the transcript silently. The extension points are the `tool_use` and `thinking` block
   handling in `src/to-markdown.js`.
-- claude.ai only.
+- ChatGPT requires a conversation in your own account. Public `/share/…` links are unsupported.
 - The interface is in Russian.
 
 ## Authors

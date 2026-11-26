@@ -96,11 +96,12 @@ export function toMarkdown(conv, sourceUrl, opts = {}) {
   const title = (conv.name || '').trim() || 'Без названия';
   const messages = orderMessages(Array.isArray(conv.chat_messages) ? conv.chat_messages : []);
 
+  const assistantLabel = conv.provider === 'chatgpt' ? '## 🤖 ChatGPT' : ASSISTANT_LABEL;
   const rendered = [];
   for (const message of messages) {
     const text = messageText(message);
     if (!text) continue; // реплика без текстового содержимого — например, только служебный вызов
-    const label = message.sender === 'human' ? HUMAN_LABEL : ASSISTANT_LABEL;
+    const label = message.sender === 'human' ? HUMAN_LABEL : assistantLabel;
     const stamp = formatTimestamp(message.created_at, timeZone);
     rendered.push(stamp ? `${label}\n\n_${stamp}_\n\n${text}` : `${label}\n\n${text}`);
   }

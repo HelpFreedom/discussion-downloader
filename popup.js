@@ -6,13 +6,17 @@ import { fetchConversation } from './src/fetch-conversation.js';
 import { toMarkdown } from './src/to-markdown.js';
 import { makeFilename } from './src/filename.js';
 
+import { fetchChatGPT } from './src/fetch-chatgpt.js';
+
+const CHATGPT_URL = /^https:\/\/chatgpt\.com\/(?:g\/[^/?#]+\/)?c\/[\w-]+\/?(?:[?#]|$)/;
 const CHAT_URL = /^https:\/\/claude\.ai\/chat\/[0-9a-f-]{36}/i;
 
 const ERROR_TEXT = {
-  not_a_chat: 'Это не страница диалога. Откройте claude.ai/chat/…',
-  unauthorized: 'Войдите в claude.ai и обновите страницу.',
+  not_a_chat: 'Откройте страницу диалога и повторите попытку.',
+  unauthorized: 'Проверьте вход в аккаунт и обновите страницу.',
   no_org: 'Не удалось определить организацию claude.ai.',
-  network: 'Запрос к claude.ai не прошёл — проверьте соединение.',
+  invalid_tree: 'Не удалось восстановить историю диалога ChatGPT.',
+  network: 'Запрос к сайту не прошёл — проверьте соединение.',
 };
 
 const el = {
@@ -50,7 +54,7 @@ function showError(text) {
 
 function describeError(result) {
   if (result.error === 'http') {
-    return `claude.ai вернул ошибку ${result.status ?? '(без кода)'}.`;
+    return `Сайт вернул ошибку ${result.status ?? '(без кода)'}.`;
   }
   return ERROR_TEXT[result.error] ?? 'Не удалось прочитать диалог.';
 }
@@ -74,8 +78,9 @@ function download() {
 async function init() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
-  if (!tab?.url || !CHAT_URL.test(tab.url)) {
-    showStatus('Откройте страницу диалога на claude.ai — например claude.ai/chat/…');
+  const isChatGPT = CHATGPT_URL.test(tab?.url);
+  if (!isChatGPT && !CHAT_URL.test(tab?.url)) {
+    showStatus('Откройте страницу диалога на claude.ai/chat/… или chatgpt.com/c/…');
     return;
   }
 
@@ -84,7 +89,7 @@ async function init() {
 
   let frames;
   try {
-    frames = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: fetchConversation });
+    frames = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: isChatGPT ? fetchChatGPT : fetchConversation, args: isChatGPT ? [new URL(tab.url).pathname] : [] });
   } catch (err) {
     showError(`Нет доступа к вкладке: ${err.message}`);
     return;

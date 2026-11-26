@@ -11,7 +11,7 @@ Step-by-step instructions. For the short version see [README.en.md](README.en.md
 
 - **Chrome or Chromium 92 or newer.** Any Chromium-based browser works: Edge, Brave, Vivaldi,
   Opera, Yandex Browser.
-- **A claude.ai account** you are signed into in the same browser.
+- **A Claude or ChatGPT account** you are signed into in the same browser.
 - Nothing else — no Node.js, no Python, no build step. Those are needed only for development.
 
 ## Step 1. Get the code
@@ -61,7 +61,7 @@ Optional, but without it you will be hunting through that menu every time.
 
 ## Step 5. Check that it works
 
-1. Open any of your conversations on claude.ai — a URL of the form `https://claude.ai/chat/…`.
+1. Open any of your conversations — a URL of the form `https://claude.ai/chat/…` / `https://chatgpt.com/c/…`.
 2. Click the extension icon.
 3. The popup should show the conversation title and the message count.
 4. Click **Скачать .md** ("Download .md"). The file lands in your downloads folder.
@@ -88,7 +88,7 @@ already downloaded stay where they are — the extension never touches them.
 ### The button is disabled: «Откройте страницу диалога на claude.ai»
 
 "Open a conversation page on claude.ai". The active tab is not a conversation. The extension
-only works on URLs of the form `https://claude.ai/chat/<id>`. The chat list, the projects page
+only works on URLs of the form `https://claude.ai/chat/<id>` or `https://chatgpt.com/c/<id>`. The chat list, the projects page
 and the settings page do not qualify — open the conversation itself.
 
 ### «Войдите в claude.ai и обновите страницу»
